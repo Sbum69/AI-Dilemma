@@ -27,6 +27,8 @@ Avaliar a **usabilidade** (escala SUS), o **envolvimento narrativo** e a **clare
    - T1: «Abre o relatório de progresso e diz-me o que estás a fazer mal.»
    - T2: «Onde vês as insígnias que já tens?»
    - T3: «Se nenhuma opção te agradar, o que podes fazer?»
+   - T4: «Abre as definições, troca de avatar e lê um conselho que a app te dá.»
+   - T5: «Termina a sessão e entra com outro perfil.»
 4. **Questionário (5 min):** preencher o formulário da secção 5 (Google Forms ou em papel).
 5. **Conversa final (2 min):** «Jogarias outra vez? Porquê?»
 

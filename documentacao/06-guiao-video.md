@@ -20,6 +20,7 @@ Gravar **três partidas** para mostrar como as mesmas mecânicas levam a finais 
 | # | Tempo | Imagem (o que se vê) | Narração (voz-off) |
 |---|---|---|---|
 | 1 | 0:00–0:15 | Página do projeto no GitHub Pages → clique em «Jogar o protótipo». Capa. | «Academic Integrity: The AI Dilemma é uma aventura interativa sobre como usar a inteligência artificial na universidade sem perder a integridade.» |
+| 1b | 0:12–0:15 | «Criar conta»: nome, email e escolha do avatar. | «Cada jogador cria o seu perfil, que guarda o progresso.» |
 | 2 | 0:15–0:35 | Capa com as personagens; clique em «Começar a história»; ecrã «Como se joga» (3 passos). | «Jogas como um estudante com prazos apertados. Antes de começar, o narrador explica as regras: três métricas, escolhas com consequências — e a possibilidade de recusar todas as opções.» |
 | 3 | 0:35–1:05 | Cena N01. Zoom no HUD: Integridade, Tempo, Reputação, XP e insígnias. Depois zoom no boss «A Pressa». | «No topo está o estado do jogador. As barras mudam de cor: verde, amarelo e vermelho. Cada capítulo tem um boss — uma forma de uso irresponsável da IA — com uma barra de influência que temos de levar a zero.» |
 | 4 | 1:05–1:30 | Escolha B. Feedback verde, mensagem de motivação, boss a −60%. | «Validar as fontes custa tempo, mas enfraquece A Pressa. Cada escolha tem feedback imediato e explica porquê.» |
@@ -28,6 +29,7 @@ Gravar **três partidas** para mostrar como as mesmas mecânicas levam a finais 
 | 7 | 2:15–2:40 | Avançar rapidamente até ao fim da partida 1 → final **Mestre Ético**: epílogo, insígnias, percurso. | «No fim, o jogo mostra o final, o epílogo do narrador, o relatório completo e o percurso de decisões.» |
 | 8 | 2:40–3:20 | Partida 2 acelerada: barras a ficar vermelhas, alerta «Não desistas», N07 «Não declarar» → N08A defesa oral → **Risco Académico**. | «Se escolhermos atalhos, as barras ficam vermelhas e o jogo incentiva-nos a não desistir. Algumas decisões só têm consequências mais tarde: esconder o uso de IA só se paga na defesa oral.» |
 | 9 | 3:20–3:50 | Partida 3: escolher «Nenhuma destas opções» (contorno tracejado) e mostrar a insígnia *Coragem de Dizer Não*; final alternativo *Segunda Oportunidade*. | «Em todas as cenas podemos recusar as opções. E, se as coisas correrem mal mas assumirmos os erros, há um final alternativo: uma segunda oportunidade.» |
+| 9b | 3:45–3:50 | Botão do avatar → Definições: progresso, conselhos, trocar avatar, logout. | «Nas definições vemos o progresso e conselhos personalizados, e podemos trocar de avatar ou de perfil.» |
 | 10 | 3:50–4:15 | Rápido: `story.json` no editor, repositório GitHub, Figma (identidade e wireframes). | «A história vive num ficheiro JSON separado da lógica em Vue e Pinia. O código, a documentação e o design estão no GitHub e no Figma.» |
 | 11 | 4:15–4:30 | Página do projeto com os nomes do grupo. | «Grupo 17 — Gamificação e Narrativas Interativas, ESMAD. Obrigado.» |
 

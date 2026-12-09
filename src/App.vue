@@ -1,6 +1,9 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useGameStore, estadoBoss } from './stores/game'
+import { useAuthStore } from './stores/auth'
+import AuthScreen from './components/AuthScreen.vue'
+import Definicoes from './components/Definicoes.vue'
 import story from './data/story.json'
 import StatBars from './components/StatBars.vue'
 import Portrait from './components/Portrait.vue'
@@ -10,10 +13,42 @@ import Modal from './components/Modal.vue'
 import { cover, orb, names } from './art'
 
 const g = useGameStore()
-const ecra = ref('capa') // capa | onboarding | jogo
+const auth = useAuthStore()
+const ecra = ref('capa') // capa | onboarding | jogo | definicoes
+const ecraAnterior = ref('capa')
+const modoAuth = ref('entrar')
+
 const passoOnboarding = ref(0)
 const verRelatorio = ref(false)
 const mood = ref('neutral') // neutral | good | bad — reação das personagens à última decisão
+// ---- Contas: cada perfil tem o seu próprio progresso guardado
+let aCarregar = false
+const carregarProgresso = () => {
+  aCarregar = true
+  const p = auth.utilizador?.progresso ? JSON.parse(JSON.stringify(auth.utilizador.progresso)) : null
+  g.$reset()
+  if (p) g.$patch({ ...p, novasInsignias: [] })
+  aCarregar = false
+  mood.value = 'neutral'
+  ecra.value = 'capa'
+}
+// Ao entrar (login ou conta nova) carrega o progresso desse perfil; um perfil novo vê o onboarding
+watch(() => auth.sessaoId, (id) => {
+  if (!id) return
+  const novo = !auth.utilizador?.progresso
+  carregarProgresso()
+  if (novo) ecra.value = 'onboarding'
+})
+if (auth.autenticado) carregarProgresso()
+g.$subscribe((_m, estado) => { if (auth.autenticado && !aCarregar) auth.guardarProgresso(estado) }, { flush: 'sync' })
+watch(() => g.final, (f) => { if (f && !aCarregar) auth.registarFinal(f) }, { flush: 'sync' })
+
+const userWho = computed(() => (auth.utilizador?.avatar === 'tu' ? 'player' : auth.utilizador?.avatar || 'player'))
+const abrirDefinicoes = () => { if (ecra.value !== 'definicoes') ecraAnterior.value = ecra.value === 'onboarding' ? 'capa' : ecra.value; ecra.value = 'definicoes'; verRelatorio.value = false; window.scrollTo({ top: 0 }) }
+const fecharDefinicoes = () => { ecra.value = ecraAnterior.value }
+const terminarSessao = (modo = 'entrar') => { verRelatorio.value = false; auth.sair(); aCarregar = true; g.$reset(); aCarregar = false; modoAuth.value = modo; ecra.value = 'capa' }
+const recomecarHistoria = () => { g.reiniciar(); mood.value = 'neutral'; ecra.value = 'capa' }
+const temJogoEmCurso = computed(() => g.historico.length > 0 && !g.final)
 
 const reiniciar = () => {
   g.reiniciar()
@@ -71,20 +106,33 @@ const letra = (c, i) => (c.recusa ? '∅' : String.fromCharCode(65 + i))
 <template>
   <main class="game-shell">
     <header class="topbar">
-      <a class="brand" href="#top" aria-label="Academic Integrity, início" @click.prevent="reiniciar">
+      <a class="brand" href="#top" aria-label="Academic Integrity, início" @click.prevent="auth.autenticado && (ecra = 'capa')">
         <img class="brand-mark" :src="orb" alt="" />
         <span>ACADEMIC <b>INTEGRITY</b><small>THE AI DILEMMA</small></span>
       </a>
-      <div class="top-meta">
-        <span class="live-dot"></span>
-        <span class="top-label">A TUA JORNADA</span>
-        <span class="top-divider">•</span>
-        <span>CAPÍTULO {{ ecra === 'jogo' && !g.final ? g.no.cap : '—' }}/4</span>
+      <div class="top-right">
+        <div class="top-meta">
+          <span class="live-dot"></span>
+          <span class="top-label">A TUA JORNADA</span>
+          <span class="top-divider">•</span>
+          <span>CAPÍTULO {{ ecra === 'jogo' && !g.final ? g.no.cap : '—' }}/4</span>
+        </div>
+        <button v-if="auth.autenticado" class="user-btn" :class="{ ativo: ecra === 'definicoes' }" :aria-label="'Definições de ' + auth.utilizador.nome" @click="abrirDefinicoes">
+          <Portrait :who="userWho" face />
+          <span class="user-nome">{{ auth.utilizador.nome }}</span>
+          <span class="user-gear" aria-hidden="true">⚙</span>
+        </button>
       </div>
     </header>
 
+    <!-- LOGIN / CRIAR CONTA -->
+    <AuthScreen v-if="!auth.autenticado" :key="modoAuth + auth.contas.length" :modo-inicial="modoAuth" />
+
+    <!-- DEFINIÇÕES -->
+    <Definicoes v-else-if="ecra === 'definicoes'" @voltar="fecharDefinicoes" @trocar-perfil="terminarSessao('entrar')" @sair="terminarSessao('entrar')" @recomecar="recomecarHistoria" />
+
     <!-- CAPA / INÍCIO -->
-    <section v-if="ecra !== 'jogo'" class="intro" id="top">
+    <section v-else-if="ecra !== 'jogo'" class="intro" id="top">
       <div class="cover-frame">
         <img :src="cover" width="1344" height="756" alt="Capa do jogo: um estudante entre o Miguel e a Professora Helena, e uma IA sorridente a oferecer atalhos" />
       </div>
@@ -94,7 +142,11 @@ const letra = (c, i) => (c.recusa ? '∅' : String.fromCharCode(65 + i))
           <h1>O teu futuro <em>não se gera</em> com um clique.</h1>
           <p class="intro-lead">{{ story.intro }}</p>
           <div class="intro-actions">
-            <button class="btn primary big" @click="ecra = 'onboarding'">Começar a história <span aria-hidden="true">→</span></button>
+            <template v-if="temJogoEmCurso">
+              <button class="btn primary big" @click="ecra = 'jogo'">Continuar — capítulo {{ g.no.cap }} <span aria-hidden="true">→</span></button>
+              <button class="btn ghost" @click="recomecarHistoria(); ecra = 'onboarding'">Recomeçar</button>
+            </template>
+            <button v-else class="btn primary big" @click="g.final && g.reiniciar(); ecra = 'onboarding'">{{ auth.utilizador ? 'Começar a história, ' + auth.utilizador.nome.split(' ')[0] : 'Começar a história' }} <span aria-hidden="true">→</span></button>
             <span class="play-note">4 capítulos <i>·</i> escolhas com consequências <i>·</i> 4 finais</span>
           </div>
         </div>
@@ -108,7 +160,7 @@ const letra = (c, i) => (c.recusa ? '∅' : String.fromCharCode(65 + i))
     </section>
 
     <!-- ONBOARDING -->
-    <Modal v-if="ecra === 'onboarding'" kicker="ANTES DE COMEÇAR" titulo="Como se joga" @fechar="ecra = 'capa'">
+    <Modal v-if="auth.autenticado && ecra === 'onboarding'" kicker="ANTES DE COMEÇAR" titulo="Como se joga" @fechar="ecra = 'capa'">
       <p class="narrator-line onboarding-narr"><b>NARRADOR</b> {{ story.narradorIntro }}</p>
       <div class="onboarding-steps">
         <div v-for="(p, i) in story.onboarding" :key="p.titulo" class="ob-step" :class="{ ativo: i === passoOnboarding }" @click="passoOnboarding = i">
@@ -124,7 +176,7 @@ const letra = (c, i) => (c.recusa ? '∅' : String.fromCharCode(65 + i))
     </Modal>
 
     <!-- FINAL -->
-    <section v-if="ecra === 'jogo' && g.final" class="ending" :class="'final-' + finalInfo.tipo">
+    <section v-if="auth.autenticado && ecra === 'jogo' && g.final" class="ending" :class="'final-' + finalInfo.tipo">
       <div class="ending-art">
         <Portrait who="player" :mood="endingMood" />
         <Portrait class="ending-chip" who="helena" :mood="endingMood" face />
@@ -168,7 +220,7 @@ const letra = (c, i) => (c.recusa ? '∅' : String.fromCharCode(65 + i))
     </section>
 
     <!-- JOGO -->
-    <template v-else-if="ecra === 'jogo'">
+    <template v-else-if="auth.autenticado && ecra === 'jogo'">
       <div class="chapter-heading">
         <div>
           <p class="eyebrow"><span></span> CAPÍTULO 0{{ g.no.cap }} <i>·</i> {{ story.capitulos[g.no.cap - 1] }}</p>
@@ -260,7 +312,7 @@ const letra = (c, i) => (c.recusa ? '∅' : String.fromCharCode(65 + i))
     </Modal>
 
     <!-- RECOMPENSA / INSÍGNIA -->
-    <Modal v-if="insigniaAtual && !verRelatorio" kicker="NOVA INSÍGNIA DESBLOQUEADA" @fechar="g.fecharInsignia()">
+    <Modal v-if="auth.autenticado && ecra === 'jogo' && insigniaAtual && !verRelatorio" kicker="NOVA INSÍGNIA DESBLOQUEADA" @fechar="g.fecharInsignia()">
       <div class="reward">
         <div class="reward-icon"><BadgeIcon :id="insigniaAtual.id" :size="96" /></div>
         <h2 class="modal-title">{{ insigniaAtual.nome }}</h2>

@@ -46,3 +46,10 @@ A coluna lateral tem a patente + XP (barra lilás), o contador de insígnias «3
 ## Notas para telemóvel (< 560 px)
 
 As colunas empilham (cena por cima da história), o HUD passa a uma coluna, os botões ocupam a largura toda e o modal fica com margens de 18 px.
+
+## Ecrãs de conta (adicionados no protótipo do Figma)
+
+- **Entrar (login):** ilustração à esquerda; à direita, separadores Entrar / Criar conta, perfis guardados neste dispositivo, email, palavra-passe e botão «Entrar».
+- **Criar conta (sign up):** nome, email, palavra-passe, confirmação e escolha de avatar (4 opções).
+- **Definições:** coluna de perfil (avatar, nome, email, patente, trocar avatar, trocar de perfil, terminar sessão) + progresso, conselhos e relatório.
+- O **botão do avatar ⚙** fica no canto superior direito de todos os ecrãs depois do login.

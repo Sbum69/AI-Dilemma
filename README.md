@@ -62,16 +62,19 @@ Personagens: **Tu** (protagonista), **Miguel** (colega apressado), **Professora 
 
 ## 3. Como se joga
 
-1. **Capa → «Começar a história» → «Como se joga»** (onboarding em 3 passos, com o narrador).
+1. **Entrar / Criar conta** (login e sign up, com escolha de avatar) → **Capa** → **«Como se joga»** (onboarding em 3 passos, com o narrador).
 2. Em cada cena: o **narrador** situa a ação, uma personagem fala e é apresentada a **situação**.
 3. Escolhe uma opção A/B/C ou **∅ «Nenhuma destas opções»**, se nenhuma te parecer certa.
 4. Vês a **consequência** (porquê), uma mensagem de **motivação** e as barras a mudar: 🟢 bom (≥ 70), 🟡 atenção (40–69), 🔴 crítico (< 40).
 5. Boas práticas desbloqueiam **insígnias** (modal de recompensa). O **Relatório** mostra a qualquer momento o que estás a melhorar e o que está a falhar.
 6. No fim de cada capítulo, se a influência do boss chegar a 0%, derrotas o boss (+30 XP).
-7. No **final** vês o desfecho, o epílogo, o relatório completo, as insígnias (e como desbloquear as que faltam) e todo o teu percurso. Depois, joga outra vez para descobrir outro final.
+7. O **botão do avatar** (canto superior direito) abre as **Definições**: o teu progresso, conselhos personalizados, trocar de avatar, trocar de perfil e terminar sessão (logout).
+8. No **final** vês o desfecho, o epílogo, o relatório completo, as insígnias (e como desbloquear as que faltam) e todo o teu percurso. Depois, joga outra vez para descobrir outro final.
 
 ## 4. Funcionalidades
 
+- **Contas de jogador (login / sign up)**: cada perfil guarda o seu progresso, insígnias e finais descobertos; vários perfis no mesmo dispositivo.
+- **Definições**: progresso (métricas, bosses, insígnias, finais), conselhos com base no progresso, trocar avatar/nome, trocar de perfil, logout e recomeçar.
 - **Narrativa ramificada** com 12 nós, 40 opções e uma consequência a longo prazo (esconder a IA no Cap. 4 leva à defesa oral difícil).
 - **Opção de recusa** («Nenhuma destas opções») em todas as cenas.
 - **Narrador / storytelling**: abertura, narração por cena e epílogo por final.
@@ -111,6 +114,8 @@ Personagens: **Tu** (protagonista), **Miguel** (colega apressado), **Professora 
 | `contadores` | Object | todos a 0 | validacoes, revisoes, declaracoes, partilhas, recusas, correcoes |
 | `flags` | Object | {} | consequências a longo prazo (copiou, fonteFalsa, plagio, ocultouIA, culpou) |
 | `historico` | Array | [] | percurso de decisões (para o relatório final) |
+| *getter* `conselhos` | Array | — | conselhos personalizados (página Definições) |
+| `auth.contas` / `auth.utilizador` | Array / Object | localStorage | `registar()`, `entrar()`, `sair()`, `atualizarPerfil()`, `guardarProgresso()` |
 | `final` | String | null | `terminar()` |
 | *getter* `relatorio` | Object | — | métricas + «a melhorar» + «a falhar» |
 
@@ -135,6 +140,8 @@ npm run dev          # servidor local em http://localhost:5173
 | `npm run preview` | Pré-visualiza o build |
 | `npm run guiao` | Gera o guião narrativo e as tabelas de insígnias/finais a partir do `story.json` |
 | `node scripts/validar-story.mjs` | Verifica o `story.json` (destinos, insígnias, opção de recusa em cada nó) |
+
+**Contas (protótipo):** as contas ficam no `localStorage` do browser (`src/stores/auth.js`); a palavra-passe é guardada como hash SHA-256, nunca em texto. Num produto real, isto passaria para um servidor (ex.: Supabase Auth).
 
 **Editar a história:** altera `src/data/story.json` e volta a correr `npm run guiao`. Não é preciso mexer nos componentes Vue.
 **Trocar ilustrações:** substitui os ficheiros em `src/assets/art/`, mantendo os nomes.

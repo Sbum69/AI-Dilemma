@@ -99,6 +99,25 @@ export const useGameStore = defineStore('game', {
       return { metricas, fortes, melhorar, resumo }
     },
 
+    // Conselhos personalizados com base no progresso (página de Definições)
+    conselhos(s) {
+      const c = s.contadores
+      const out = []
+      if (!s.historico.length) return [{ tipo: 'info', texto: 'Começa a história: os conselhos aparecem à medida que tomas decisões.' }]
+      if (s.integridade < 40) out.push({ tipo: 'critico', texto: 'A tua integridade está crítica. Na próxima cena, escolhe verificar ou corrigir — assumir um erro também conta e abre o final «Segunda Oportunidade».' })
+      else if (s.integridade < 70) out.push({ tipo: 'atencao', texto: 'Antes de usares um texto ou uma citação da IA, confirma a fonte. É a forma mais rápida de subir a Integridade.' })
+      if (s.tempo < 40) out.push({ tipo: 'atencao', texto: 'Estás a gastar muito Tempo. Usar a IA como apoio (organizar ideias, resumir) e depois validar é mais rápido do que fazer tudo do zero.' })
+      if (s.reputacao < 60) out.push({ tipo: 'atencao', texto: 'A tua Reputação sobe quando ajudas colegas e és transparente: partilha o teu método e declara o uso de IA.' })
+      if (s.flags.fonteFalsa) out.push({ tipo: 'critico', texto: 'Usaste uma citação que não existe. Regra de ouro: se não a encontras numa base de dados ou na biblioteca, não a uses.' })
+      if (s.flags.plagio) out.push({ tipo: 'critico', texto: 'Reescrever com outras palavras não torna uma ideia tua. Compreende, escreve com a tua voz e cita a origem.' })
+      if (s.flags.ocultouIA) out.push({ tipo: 'critico', texto: 'Esconder o uso de IA acaba por pesar mais tarde. Declarar como a usaste protege a tua reputação.' })
+      if (s.flags.copiou) out.push({ tipo: 'atencao', texto: 'Copiar sem validar poupa tempo hoje e custa caro amanhã. Usa o texto da IA só como ponto de partida.' })
+      if (!c.recusas) out.push({ tipo: 'info', texto: 'Quando nenhuma opção te parecer certa, experimenta «Nenhuma destas opções»: recusar um atalho também é uma decisão.' })
+      if (!c.validacoes) out.push({ tipo: 'info', texto: 'Ainda não verificaste nenhuma fonte. Experimenta confirmar antes de aceitar — vale a insígnia «Detetor de Alucinações».' })
+      if (!out.some((o) => o.tipo !== 'info')) out.unshift({ tipo: 'bom', texto: 'Estás a jogar muito bem: validas, assumes e partilhas. Tenta terminar sem nenhum atalho para ganhar «Zero Atalhos».' })
+      return out.slice(0, 5)
+    },
+
     // Próxima insígnia a perseguir (para motivar o jogador)
     proximaInsignia(s) {
       const id = Object.keys(story.insignias).find((k) => !s.insignias.includes(k))
