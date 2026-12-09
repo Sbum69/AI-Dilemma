@@ -1,0 +1,200 @@
+<script setup>
+import { computed, ref } from 'vue'
+import { useGameStore } from './stores/game'
+import story from './data/story.json'
+import StatBars from './components/StatBars.vue'
+import Portrait from './components/Portrait.vue'
+import { cover, orb, names } from './art'
+
+const g = useGameStore()
+const iniciado = ref(false)
+const mood = ref('neutral') // neutral | good | bad — reação das personagens à última decisão
+
+const reiniciar = () => {
+  g.reiniciar()
+  mood.value = 'neutral'
+  iniciado.value = false
+}
+const escolher = (c) => {
+  const e = c.effects || {}
+  const score = (e.integridade || 0) + (e.reputacao || 0) - (e.boss || 0)
+  mood.value = score > 0 ? 'good' : score < 0 ? 'bad' : 'neutral'
+  g.choose(c)
+}
+const continuar = () => {
+  mood.value = 'neutral'
+  g.continuar()
+}
+
+// Ícones de linha para cada boss (conceitos, não monstros)
+const bosses = [
+  { icon: 'clock', title: 'A Pressa', subtitle: 'O inimigo dos prazos impossíveis', detail: 'Tenta convencer-te de que entregar depressa é mais importante do que pensar.' },
+  { icon: 'quote', title: 'A Alucinação', subtitle: 'A especialista em fontes inventadas', detail: 'Veste informações falsas com uma aparência convincente. Confirma sempre as referências.' },
+  { icon: 'copy', title: 'O Plágio Disfarçado', subtitle: 'O mestre das palavras emprestadas', detail: 'Esconde cópias atrás de pequenas alterações. Compreender e citar é essencial.' },
+  { icon: 'eye', title: 'A Opacidade', subtitle: 'A sombra da falta de transparência', detail: 'Quer que escondas como usaste a IA. A honestidade protege a tua reputação.' }
+]
+const boss = computed(() => bosses[(g.no?.cap || 1) - 1] || bosses[0])
+
+// Quem fala em cada nó (corrige a atribuição anterior, que misturava docente e colegas)
+const SPEAKERS = {
+  N01: 'miguel', N02A: 'helena', N02B: 'miguel',
+  N03: 'ia', N04A: 'player', N04B: 'player',
+  N05: 'miguel', N06A: 'player', N06B: 'helena',
+  N07: 'player', N08A: 'helena', N08B: 'helena'
+}
+const QUOTES = {
+  miguel: '“Tenho uma ideia que te pode poupar algum tempo…”',
+  helena: '“Quero perceber o raciocínio por trás do teu trabalho.”',
+  ia: '“Aqui tens uma referência perfeita. Podes confiar em mim.”',
+  player: '“Preciso de pensar bem no próximo passo.”'
+}
+const speaker = computed(() => SPEAKERS[g.noAtual] || 'player')
+const speakerInfo = computed(() => names[speaker.value])
+const expression = computed(() => (g.feedback && mood.value === 'good' ? 'happy' : 'neutral'))
+const playerExpression = computed(() => (g.feedback && mood.value === 'good' ? 'happy' : 'neutral'))
+const capProgress = computed(() => Math.round(((g.no?.cap || 1) / 4) * 100))
+const place = computed(() => ['BIBLIOTECA', 'SALA DE ESTUDO', 'LABORATÓRIO', 'GABINETE'][(g.no?.cap || 1) - 1])
+const endingMood = computed(() => (g.final === 'Mestre Ético' ? 'happy' : 'neutral'))
+</script>
+
+<template>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Academic Integrity, início">
+        <img class="brand-mark" :src="orb" alt="" />
+        <span>ACADEMIC <b>INTEGRITY</b><small>THE AI DILEMMA</small></span>
+      </a>
+      <div class="top-meta">
+        <span class="live-dot"></span>
+        <span class="top-label">A TUA JORNADA</span>
+        <span class="top-divider">•</span>
+        <span>CAPÍTULO {{ iniciado && !g.final ? g.no.cap : '—' }}/4</span>
+      </div>
+    </header>
+
+    <!-- CAPA / INÍCIO -->
+    <section v-if="!iniciado" class="intro" id="top">
+      <div class="cover-frame">
+        <img :src="cover" width="1344" height="756" alt="Capa do jogo: um estudante entre o Miguel e a Professora Helena, e uma IA sorridente a oferecer atalhos" />
+      </div>
+      <div class="intro-card">
+        <div class="intro-main">
+          <p class="eyebrow"><span></span> UMA HISTÓRIA SOBRE ÉTICA E INTELIGÊNCIA ARTIFICIAL</p>
+          <h1>O teu futuro <em>não se gera</em> com um clique.</h1>
+          <p class="intro-lead">{{ story.intro }}</p>
+          <div class="intro-actions">
+            <button class="btn primary big" @click="iniciado = true">Começar a história <span aria-hidden="true">→</span></button>
+            <span class="play-note">4 capítulos <i>·</i> escolhas com consequências <i>·</i> 3 finais</span>
+          </div>
+        </div>
+        <ul class="cast" aria-label="Personagens">
+          <li class="cast-title">AS PERSONAGENS</li>
+          <li><Portrait who="player" face /><span><b>Tu</b>Estudante universitário</span></li>
+          <li><Portrait who="miguel" face /><span><b>Miguel</b>Colega apressado</span></li>
+          <li><Portrait who="helena" face /><span><b>Prof.ª Helena</b>Docente exigente, mas justa</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FINAL -->
+    <section v-else-if="g.final" class="ending" :class="{ good: g.final === 'Mestre Ético' }">
+      <div class="ending-art">
+        <Portrait who="player" :mood="endingMood" />
+        <Portrait class="ending-chip" who="helena" :mood="endingMood" face />
+      </div>
+      <p class="eyebrow center">FIM DA TUA JORNADA</p>
+      <h1>{{ g.final }}</h1>
+      <p class="ending-text">{{ story.finais[g.final] }}</p>
+      <div class="final-stats">
+        <div><strong>{{ g.xp }}</strong><span>XP TOTAL</span></div>
+        <div><strong>{{ g.integridade }}</strong><span>INTEGRIDADE</span></div>
+        <div><strong>{{ g.bossesDerrotados.length }}/4</strong><span>BOSSES VENCIDOS</span></div>
+      </div>
+      <div class="ending-badges" v-if="g.insignias.length">
+        <span v-for="id in g.insignias" :key="id">{{ story.insignias[id].icone }} {{ story.insignias[id].nome }}</span>
+      </div>
+      <button class="btn primary big" @click="reiniciar">↻ Jogar novamente</button>
+    </section>
+
+    <!-- JOGO -->
+    <template v-else>
+      <div class="chapter-heading">
+        <div>
+          <p class="eyebrow"><span></span> CAPÍTULO 0{{ g.no.cap }} <i>·</i> {{ story.capitulos[g.no.cap - 1] }}</p>
+          <h1>{{ g.no.title }}</h1>
+        </div>
+        <div class="chapter-count"><b>0{{ g.no.cap }}</b><span>/ 04</span></div>
+      </div>
+      <div class="chapter-progress" role="progressbar" aria-label="Progresso da história" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="capProgress"><span :style="{ width: capProgress + '%' }"></span></div>
+      <StatBars />
+
+      <div class="play-layout">
+        <aside class="scene-panel" :class="'chapter-' + g.no.cap">
+          <div class="scene-top"><span>CAPÍTULO 0{{ g.no.cap }}</span><span>{{ place }}</span></div>
+
+          <figure class="stage" :class="{ 'is-ia': speaker === 'ia' }">
+            <div class="stage-frame">
+              <Portrait :key="speaker + expression" :who="speaker" :mood="expression" />
+            </div>
+            <Portrait v-if="speaker !== 'player'" class="stage-chip" who="player" :mood="playerExpression" face />
+            <figcaption><b>{{ speakerInfo.name }}</b><span>{{ speakerInfo.role }}</span></figcaption>
+          </figure>
+
+          <div class="boss-card">
+            <div class="boss-head">
+              <span class="boss-icon" aria-hidden="true">
+                <svg v-if="boss.icon === 'clock'" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg>
+                <svg v-else-if="boss.icon === 'quote'" viewBox="0 0 24 24"><path d="M5 17c0-4 1-7 4-9M13 17c0-4 1-7 4-9M5 17h4v-4H5zM13 17h4v-4h-4z"/></svg>
+                <svg v-else-if="boss.icon === 'copy'" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+                <svg v-else viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4 9.5 6a14 14 0 0 1-2.6 3.3M6.6 7.7A14 14 0 0 0 2.5 12C3.5 14 7 18 12 18c1.4 0 2.6-.3 3.7-.8"/><path d="M9.9 10a3 3 0 0 0 4.1 4.1"/></svg>
+              </span>
+              <div>
+                <span class="kicker">BOSS DO CAPÍTULO</span>
+                <h2>{{ boss.title }}</h2>
+              </div>
+              <span class="boss-status" :class="{ defeated: g.bossInfluencia <= 0 }">{{ g.bossInfluencia <= 0 ? 'DERROTADO' : 'ATIVO' }}</span>
+            </div>
+            <p class="boss-detail">{{ boss.detail }}</p>
+            <div class="boss-meter">
+              <div class="boss-meter-head"><span>Influência da IA irresponsável</span><b>{{ g.bossInfluencia }}%</b></div>
+              <div class="bar boss-bar" role="meter" aria-label="Influência da IA irresponsável" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="g.bossInfluencia"><i :style="{ width: g.bossInfluencia + '%' }"></i></div>
+            </div>
+          </div>
+        </aside>
+
+        <section class="story-panel">
+          <div class="story-top"><span class="chapter-tag">CAPÍTULO 0{{ g.no.cap }}</span><span class="story-location">● {{ place }}</span></div>
+          <div class="speaker-row">
+            <Portrait class="speaker-face" :who="speaker" :mood="expression" face />
+            <div>
+              <span class="speaker-label">{{ speakerInfo.name }} <span>·</span> {{ speakerInfo.role }}</span>
+              <p class="speaker-quote">{{ QUOTES[speaker] }}</p>
+            </div>
+          </div>
+          <div class="story-copy"><p class="scene-label">A SITUAÇÃO</p><p class="narrative-text">{{ g.no.text }}</p></div>
+
+          <div v-if="!g.feedback" class="choices-wrap">
+            <div class="choice-heading"><span>QUAL É A TUA DECISÃO?</span><small>ESCOLHE COM ATENÇÃO</small></div>
+            <div class="choices">
+              <button v-for="(c, i) in g.no.choices" :key="c.label" class="choice-btn" @click="escolher(c)">
+                <span class="choice-letter">{{ String.fromCharCode(65 + i) }}</span><span>{{ c.label }}</span><b aria-hidden="true">→</b>
+              </button>
+            </div>
+          </div>
+          <div v-else class="feedback" :class="mood" role="status">
+            <Portrait class="feedback-face" who="player" :mood="mood === 'good' ? 'happy' : 'neutral'" face />
+            <div>
+              <span class="scene-label">CONSEQUÊNCIA DA TUA ESCOLHA</span>
+              <p>{{ g.feedback.texto }}</p>
+              <p v-if="g.feedback.boss" class="boss-down">{{ g.feedback.boss }}</p>
+            </div>
+            <button class="btn primary continue-btn" @click="continuar">Continuar a história <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="story-foot"><span>AS TUAS ESCOLHAS MOLDAM O TEU PERCURSO</span></div>
+        </section>
+      </div>
+    </template>
+
+    <footer class="site-footer"><span>ACADEMIC INTEGRITY: THE AI DILEMMA</span><span>UMA EXPERIÊNCIA DE GAMIFICAÇÃO ACADÉMICA</span></footer>
+  </main>
+</template>
