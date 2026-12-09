@@ -1,9 +1,22 @@
 {
   "name": "academic-integrity-ai-dilemma",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
-  "scripts": { "dev": "vite", "build": "vite build", "preview": "vite preview" },
-  "dependencies": { "pinia": "^2.3.0", "vue": "^3.5.0" },
-  "devDependencies": { "@vitejs/plugin-vue": "^5.2.0", "vite": "^5.4.0" }
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "build:pages": "vite build && node scripts/build-pages.mjs",
+    "guiao": "node scripts/gerar-guiao.mjs"
+  },
+  "dependencies": {
+    "pinia": "^2.3.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.0",
+    "vite": "^5.4.0"
+  },
+  "description": "Aventura interativa e gamificada sobre o uso ético da IA no ensino superior (ESMAD · Gamificação e Narrativas Interativas)."
 }

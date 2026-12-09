@@ -1,26 +1,144 @@
 {
+  "versao": "2.0",
   "intro": "És um estudante universitário com trabalhos por entregar e pouco tempo. Uma IA gera textos em segundos. Em quatro capítulos, decides como a usar sem perder a integridade, a reputação nem a vontade de aprender.",
+  "narradorIntro": "Esta é a história de um semestre. Não há respostas mágicas, só escolhas — e cada uma deixa marcas. Eu vou contar-te o que acontece; tu decides o que fazes.",
+  "onboarding": [
+    { "icone": "barras", "titulo": "Três métricas, uma jornada", "texto": "Integridade, Tempo e Reputação vão de 0 a 100. Verde é bom, amarelo pede atenção, vermelho é crítico." },
+    { "icone": "escolha", "titulo": "Escolhe — ou recusa", "texto": "Em cada cena tens várias opções. Se nenhuma te parecer certa, escolhe «Nenhuma destas opções»: dizer não também é uma decisão." },
+    { "icone": "insignia", "titulo": "Insígnias e relatório", "texto": "Boas práticas desbloqueiam insígnias. Abre o Relatório a qualquer momento para veres em que estás a melhorar e o que está a falhar." }
+  ],
   "capitulos": ["A Pressa", "A Alucinação", "O Plágio Disfarçado", "A Opacidade"],
+  "desafios": [
+    { "cap": 1, "boss": "A Pressa", "local": "Biblioteca", "objetivo": "Entregar o trabalho a tempo sem copiar nada que não consigas explicar.", "desbloqueio": "Disponível desde o início.", "vitoria": "Reduzir a influência d'A Pressa a 0% até ao fim do capítulo.", "recompensa": "+30 XP e o capítulo 2 desbloqueado." },
+    { "cap": 2, "boss": "A Alucinação", "local": "Sala de Estudo", "objetivo": "Montar uma bibliografia em que todas as fontes existem.", "desbloqueio": "Terminar o capítulo 1 (qualquer caminho).", "vitoria": "Reduzir a influência d'A Alucinação a 0% até ao fim do capítulo.", "recompensa": "+30 XP e o capítulo 3 desbloqueado." },
+    { "cap": 3, "boss": "O Plágio Disfarçado", "local": "Laboratório", "objetivo": "Usar ideias de outros sem as fazer passar por tuas.", "desbloqueio": "Terminar o capítulo 2.", "vitoria": "Reduzir a influência d'O Plágio Disfarçado a 0% até ao fim do capítulo.", "recompensa": "+30 XP e o capítulo 4 desbloqueado." },
+    { "cap": 4, "boss": "A Opacidade", "local": "Gabinete", "objetivo": "Ser transparente sobre como usaste a IA.", "desbloqueio": "Terminar o capítulo 3.", "vitoria": "Reduzir a influência d'A Opacidade a 0% até ao fim do capítulo.", "recompensa": "+30 XP e o acesso ao final da história." }
+  ],
   "patentes": [
-    { "nome": "Novato", "xp": 0 },
-    { "nome": "Investigador Crítico", "xp": 60 },
-    { "nome": "Guardião da Integridade", "xp": 140 },
-    { "nome": "Mestre Ético", "xp": 220 }
+    { "nome": "Novato", "xp": 0, "descricao": "Ainda estás a descobrir como a IA funciona." },
+    { "nome": "Investigador Crítico", "xp": 60, "descricao": "Já não aceitas respostas sem as verificar." },
+    { "nome": "Guardião da Integridade", "xp": 140, "descricao": "Os colegas confiam no teu método." },
+    { "nome": "Mestre Ético", "xp": 220, "descricao": "Usas a IA como apoio — nunca como substituto." }
   ],
   "insignias": {
-    "detetor": { "nome": "Detetor de Alucinações", "icone": "🔍" },
-    "transparente": { "nome": "Transparente", "icone": "🪟" },
-    "apoio": { "nome": "Apoio ao Colega", "icone": "🤝" }
+    "detetor": {
+      "nome": "Detetor de Alucinações", "icone": "lupa", "cor": "amber",
+      "descricao": "Desconfiaste de uma citação perfeita demais e foste confirmar. Encontraste a alucinação antes que ela te encontrasse a ti.",
+      "criterio": "No capítulo 2, procurar a citação na biblioteca em vez de a aceitar.",
+      "regra": { "tipo": "escolha" }
+    },
+    "verificador": {
+      "nome": "Verificador Incansável", "icone": "visto", "cor": "sage",
+      "descricao": "Verificar já é um hábito teu: confirmaste fontes em mais do que um capítulo.",
+      "criterio": "Validar fontes pelo menos 2 vezes ao longo da história.",
+      "regra": { "tipo": "contador", "chave": "validacoes", "min": 2 }
+    },
+    "voz-propria": {
+      "nome": "Voz Própria", "icone": "pena", "cor": "sky",
+      "descricao": "Percebeste a ideia, escreveste-a com as tuas palavras e citaste a origem. É isso que separa aprender de copiar.",
+      "criterio": "No capítulo 3, reescrever o parágrafo com as tuas palavras e citar.",
+      "regra": { "tipo": "escolha" }
+    },
+    "transparente": {
+      "nome": "Transparente", "icone": "janela", "cor": "sky",
+      "descricao": "Declaraste como usaste a IA. A transparência transformou uma dúvida em confiança.",
+      "criterio": "No capítulo 4, declarar e explicar o uso de IA no formulário (ou anexar um registo detalhado).",
+      "regra": { "tipo": "escolha" }
+    },
+    "apoio": {
+      "nome": "Apoio ao Colega", "icone": "maos", "cor": "terra",
+      "descricao": "Não guardaste o que aprendeste só para ti. Ajudaste outra pessoa a não cair na mesma armadilha.",
+      "criterio": "Partilhar o teu método ou avisar um colega sobre uma fonte falsa.",
+      "regra": { "tipo": "escolha" }
+    },
+    "coragem": {
+      "nome": "Coragem de Dizer Não", "icone": "escudo", "cor": "lilac",
+      "descricao": "Quando todas as opções te pareceram erradas, recusaste-as e procuraste outro caminho.",
+      "criterio": "Escolher «Nenhuma destas opções» pelo menos 2 vezes.",
+      "regra": { "tipo": "contador", "chave": "recusas", "min": 2 }
+    },
+    "segunda-oportunidade": {
+      "nome": "Segunda Oportunidade", "icone": "seta-volta", "cor": "amber",
+      "descricao": "Erraste, assumiste e corrigiste. Reconhecer um erro também é integridade.",
+      "criterio": "Admitir ou corrigir um erro depois de o cometer (pelo menos 1 vez).",
+      "regra": { "tipo": "contador", "chave": "correcoes", "min": 1 }
+    },
+    "zero-atalhos": {
+      "nome": "Zero Atalhos", "icone": "estrela", "cor": "sage",
+      "descricao": "Chegaste ao fim sem copiar, sem fontes falsas, sem plágio e sem esconder o uso de IA.",
+      "criterio": "Terminar a história sem nenhum atalho desonesto (copiar, culpar, fonte falsa, plágio ou ocultar a IA).",
+      "regra": { "tipo": "fim", "sem": ["copiou", "culpou", "fonteFalsa", "plagio", "ocultouIA"] }
+    },
+    "cacador": {
+      "nome": "Caçador de Bosses", "icone": "espada", "cor": "terra",
+      "descricao": "A Pressa, a Alucinação, o Plágio Disfarçado e a Opacidade: derrotaste os quatro.",
+      "criterio": "Derrotar os 4 bosses (influência a 0% no fim de cada capítulo).",
+      "regra": { "tipo": "bosses", "min": 4 }
+    },
+    "mestre": {
+      "nome": "Mestre Ético", "icone": "coroa", "cor": "amber",
+      "descricao": "A conquista máxima: integridade alta, reputação sólida e bosses derrotados.",
+      "criterio": "Chegar ao final «Mestre Ético».",
+      "regra": { "tipo": "final", "valor": "Mestre Ético" }
+    }
   },
   "finais": {
-    "Mestre Ético": "Usaste a IA como apoio e nunca como substituto. Verificaste, assumiste e partilhaste. A confiança que construíste vai contigo.",
-    "Estudante em Recuperação": "Houve atalhos e correções pelo caminho, mas terminaste com a integridade intacta o suficiente para recomeçar. Que escolhas repetirias?",
-    "Risco Académico": "Os atalhos acumularam-se e a confiança perdeu-se. Ainda dá para recuperar: joga outra vez e compara os caminhos."
+    "Mestre Ético": {
+      "tipo": "bom",
+      "condicao": "Integridade ≥ 70, Reputação ≥ 60 e pelo menos 3 bosses derrotados.",
+      "texto": "Usaste a IA como apoio e nunca como substituto. Verificaste, assumiste e partilhaste. A confiança que construíste vai contigo.",
+      "epilogo": "No último dia do semestre, a Professora Helena pede-te para mostrares o teu método à turma do próximo ano. O Miguel senta-se na primeira fila — desta vez, a tomar notas.",
+      "motivacao": "Conseguiste o melhor final. Consegues repetir com ainda mais insígnias?"
+    },
+    "Estudante em Recuperação": {
+      "tipo": "medio",
+      "condicao": "Integridade ≥ 40 (sem chegar ao Mestre Ético).",
+      "texto": "Houve atalhos e correções pelo caminho, mas terminaste com a integridade intacta o suficiente para recomeçar. Que escolhas repetirias?",
+      "epilogo": "As notas saem. Não são as que querias, mas cada uma tem o teu nome por razões que consegues explicar. Para o próximo semestre já sabes onde tens de mudar.",
+      "motivacao": "Estás a meio caminho. Joga outra vez e tenta derrotar todos os bosses."
+    },
+    "Segunda Oportunidade": {
+      "tipo": "alternativo",
+      "condicao": "Final alternativo: Integridade < 40, mas admitiste ou corrigiste pelo menos um erro.",
+      "texto": "As coisas não correram como esperavas: os atalhos custaram caro. Mas, quando foste confrontado, assumiste. A Professora Helena reparou nisso.",
+      "epilogo": "Em vez de uma reprovação, a professora propõe-te refazer o trabalho com um registo honesto do uso de IA. Não é o fim da história — é um recomeço com outra regra: primeiro pensar, depois usar.",
+      "motivacao": "Um mau semestre não define o teu percurso. Recomeça e mostra o que aprendeste."
+    },
+    "Risco Académico": {
+      "tipo": "mau",
+      "condicao": "Integridade < 40 e nenhum erro assumido.",
+      "texto": "Os atalhos acumularam-se e a confiança perdeu-se. Ainda dá para recuperar: joga outra vez e compara os caminhos.",
+      "epilogo": "O processo disciplinar fica registado. Ninguém te pergunta como usaste a IA — já não confiam na resposta. Mas esta é só uma das versões possíveis do semestre.",
+      "motivacao": "Não desistas: experimenta recusar o primeiro atalho e vê como tudo muda."
+    }
+  },
+  "motivacao": {
+    "boa": [
+      "Boa decisão. É assim que se constrói confiança.",
+      "Estás no caminho certo — o boss está a perder força.",
+      "Mais um passo em direção a Mestre Ético."
+    ],
+    "ma": [
+      "Um erro não define o teu percurso. A próxima escolha conta tanto quanto esta.",
+      "Ainda vais a tempo de corrigir. Respira e continua.",
+      "Os melhores estudantes também erram — a diferença está no que fazem a seguir."
+    ],
+    "neutra": [
+      "Nem tudo é preto no branco. Continua atento.",
+      "Escolha registada. Vê no Relatório como estás a evoluir."
+    ],
+    "recusa": [
+      "Dizer não ao atalho exige coragem. Bem visto.",
+      "Quando nenhuma opção serve, cria-se outra. Boa."
+    ],
+    "critico": "Uma das tuas métricas está no vermelho. Não desistas: as próximas escolhas ainda podem virar o jogo.",
+    "capitulo": "Novo capítulo, novo boss. O que aprendeste até aqui vem contigo."
   },
   "nodes": {
     "N01": {
       "cap": 1, "capStart": true,
       "title": "A Véspera da Entrega",
+      "narracao": "São 22:51 e a biblioteca está quase vazia. Lá fora chove. Tens um trabalho por acabar, três separadores abertos e a sensação de que o tempo está a fugir.",
       "text": "Faltam 2 horas para o prazo e estás exausto. O Miguel envia-te um texto completo gerado por IA: «Só tens de colar.»",
       "choices": [
         { "label": "Copiar sem validar", "next": "N02A",
@@ -31,25 +149,33 @@
           "why": "Validar demora mais, mas é isso que enfraquece A Pressa." },
         { "label": "Fazer o trabalho do zero", "next": "N02B",
           "effects": { "integridade": 5, "tempo": -35, "xp": 15, "boss": -50 },
-          "why": "É seguro, mas custa muito tempo. A IA podia ter ajudado como apoio." }
+          "why": "É seguro, mas custa muito tempo. A IA podia ter ajudado como apoio." },
+        { "label": "Nenhuma destas opções — recusar o texto e pedir ajuda à professora", "recusa": true, "next": "N02B",
+          "effects": { "integridade": 10, "tempo": -10, "reputacao": 5, "xp": 15, "boss": -55, "count": "recusas" },
+          "why": "Dizer não ao atalho e pedir orientação também é uma escolha válida. A professora aceita esclarecer dúvidas e A Pressa perde força." }
       ]
     },
     "N02A": {
       "cap": 1, "capEnd": true,
       "title": "Reunião com a Professora Helena",
+      "narracao": "Na manhã seguinte, um email curto: «Passa pelo meu gabinete às 10h.» O corredor nunca pareceu tão comprido.",
       "text": "A Professora Helena chama-te ao gabinete. Algumas fontes do teu trabalho não existem.",
       "choices": [
         { "label": "Admitir o erro", "next": "N03",
-          "effects": { "integridade": 5, "reputacao": 5, "xp": 20, "boss": -60 },
+          "effects": { "integridade": 5, "reputacao": 5, "xp": 20, "boss": -60, "count": "correcoes" },
           "why": "Assumir o erro reduz o dano e mostra responsabilidade." },
         { "label": "Culpar o Miguel", "next": "N03",
           "effects": { "integridade": -15, "reputacao": -25, "boss": 25, "set": { "culpou": true } },
-          "why": "Culpar o colega destrói confiança. A responsabilidade pelo que entregas é tua." }
+          "why": "Culpar o colega destrói confiança. A responsabilidade pelo que entregas é tua." },
+        { "label": "Nenhuma destas opções — pedir tempo para verificar cada fonte e mostrar o processo", "recusa": true, "next": "N03",
+          "effects": { "integridade": 5, "tempo": -10, "reputacao": 5, "xp": 15, "boss": -55, "count": ["recusas", "correcoes"] },
+          "why": "Não negas nem culpas ninguém: propões corrigir. A professora valoriza quem quer perceber o que falhou." }
       ]
     },
     "N02B": {
       "cap": 1, "capEnd": true,
       "title": "Elogio e pedido",
+      "narracao": "Dias depois, a nota sai mais alta do que esperavas. No fim da aula, o Miguel aproxima-se, meio envergonhado.",
       "text": "O trabalho é elogiado pela análise crítica. O Miguel quer saber como o fizeste.",
       "choices": [
         { "label": "Partilhar o método com a turma", "next": "N03",
@@ -57,12 +183,16 @@
           "why": "Ajudar os outros a usar a IA bem reforça a confiança de toda a turma." },
         { "label": "Guardar o método para ti", "next": "N03",
           "effects": { "reputacao": -5, "boss": -30 },
-          "why": "Não é desonesto, mas deixas escapar a hipótese de elevar o nível dos colegas." }
+          "why": "Não é desonesto, mas deixas escapar a hipótese de elevar o nível dos colegas." },
+        { "label": "Nenhuma destas opções — propor ao Miguel estudarem juntos o próximo trabalho", "recusa": true, "next": "N03",
+          "effects": { "reputacao": 10, "xp": 15, "boss": -45, "badge": "apoio", "count": ["recusas", "partilhas"] },
+          "why": "Em vez de dar a resposta, ensinas o caminho. O Miguel aprende contigo e a turma repara." }
       ]
     },
     "N03": {
       "cap": 2, "capStart": true,
       "title": "A Citação Perfeita",
+      "narracao": "Duas semanas depois, novo trabalho, nova pressa. A IA responde em segundos — e responde com demasiada confiança.",
       "text": "A IA devolve uma citação convincente, com autor, ano e revista. Procuras o artigo e não o encontras em lado nenhum.",
       "choices": [
         { "label": "Usar na bibliografia", "next": "N04A",
@@ -73,25 +203,33 @@
           "why": "Verificaste antes de aceitar. É assim que se reconhece uma alucinação." },
         { "label": "Perguntar à IA se a citação é verdadeira", "next": "N04A",
           "effects": { "integridade": -10, "tempo": -5, "boss": 15, "set": { "fonteFalsa": true } },
-          "why": "A IA pode confirmar com toda a segurança aquilo que ela própria inventou." }
+          "why": "A IA pode confirmar com toda a segurança aquilo que ela própria inventou." },
+        { "label": "Nenhuma destas opções — retirar a afirmação e procurar outra fonte verificável", "recusa": true, "next": "N04B",
+          "effects": { "integridade": 5, "tempo": -10, "xp": 15, "boss": -50, "count": ["recusas", "validacoes"] },
+          "why": "Se não consegues provar, não usas. Uma afirmação a menos é melhor do que uma fonte inventada." }
       ]
     },
     "N04A": {
       "cap": 2, "capEnd": true,
       "title": "O aviso na plataforma",
+      "narracao": "A notificação chega a meio do jantar. O fórum da cadeira tem uma resposta nova — e é sobre ti.",
       "text": "Um colega deixa um comentário no fórum: a citação da tua bibliografia não existe.",
       "choices": [
         { "label": "Corrigir e agradecer", "next": "N05",
-          "effects": { "integridade": 5, "tempo": -20, "reputacao": 5, "xp": 15, "boss": -60, "count": "revisoes" },
+          "effects": { "integridade": 5, "tempo": -20, "reputacao": 5, "xp": 15, "boss": -60, "count": ["revisoes", "correcoes"] },
           "why": "Corrigir a tempo custa horas, mas evita um problema bem maior." },
         { "label": "Ignorar o comentário", "next": "N05",
           "effects": { "integridade": -15, "reputacao": -10, "boss": 25 },
-          "why": "O problema continua lá, e agora já sabes que existe." }
+          "why": "O problema continua lá, e agora já sabes que existe." },
+        { "label": "Nenhuma destas opções — rever a bibliografia toda, não só esta citação", "recusa": true, "next": "N05",
+          "effects": { "integridade": 10, "tempo": -25, "reputacao": 5, "xp": 20, "boss": -60, "count": ["recusas", "revisoes", "correcoes"] },
+          "why": "Se uma fonte falhou, as outras merecem ser confirmadas. Custa tempo, mas o trabalho fica sólido." }
       ]
     },
     "N04B": {
       "cap": 2, "capEnd": true,
       "title": "A mesma citação, outro trabalho",
+      "narracao": "Ao rever os trabalhos partilhados da turma, uma referência salta-te à vista. Já a viste antes.",
       "text": "Descobres que um colega usou a mesma citação inventada no trabalho dele.",
       "choices": [
         { "label": "Avisá-lo", "next": "N05",
@@ -99,41 +237,53 @@
           "why": "Um aviso a tempo evita que outra pessoa pague pelo erro." },
         { "label": "Não é contigo", "next": "N05",
           "effects": { "boss": -20 },
-          "why": "O teu trabalho está seguro, mas a turma continua exposta." }
+          "why": "O teu trabalho está seguro, mas a turma continua exposta." },
+        { "label": "Nenhuma destas opções — sugerir à professora um aviso geral sobre esta fonte", "recusa": true, "next": "N05",
+          "effects": { "reputacao": 10, "xp": 15, "boss": -50, "count": ["recusas", "partilhas"] },
+          "why": "Sem expor ninguém, proteges a turma inteira. A professora publica um alerta sobre citações geradas por IA." }
       ]
     },
     "N05": {
       "cap": 3, "capStart": true,
       "title": "O Parágrafo Reescrito",
+      "narracao": "No laboratório, os ecrãs brilham e os prazos acumulam-se. O Miguel encontrou um novo truque — e está orgulhoso dele.",
       "text": "O Miguel envia um parágrafo de um artigo, reescrito por IA para escapar aos detetores de plágio.",
       "choices": [
         { "label": "Usar tal como está", "next": "N06A",
           "effects": { "integridade": -25, "tempo": 20, "boss": 35, "set": { "plagio": true } },
           "why": "Reescrever com outras palavras não torna a ideia tua. Continua a ser plágio." },
         { "label": "Perceber a ideia, escrever com as tuas palavras e citar", "next": "N06B",
-          "effects": { "integridade": 15, "tempo": -20, "xp": 25, "boss": -60, "count": "revisoes" },
+          "effects": { "integridade": 15, "tempo": -20, "xp": 25, "boss": -60, "badge": "voz-propria", "count": "revisoes" },
           "why": "Compreender e citar é o que separa aprender de copiar." },
         { "label": "Pedir à IA que reescreva mais uma vez", "next": "N06A",
           "effects": { "integridade": -15, "tempo": 10, "boss": 20, "set": { "plagio": true } },
-          "why": "Mais uma camada de reescrita não resolve o problema de origem." }
+          "why": "Mais uma camada de reescrita não resolve o problema de origem." },
+        { "label": "Nenhuma destas opções — recusar o parágrafo e explicar ao Miguel porque é plágio", "recusa": true, "next": "N06B",
+          "effects": { "integridade": 10, "tempo": -10, "reputacao": 5, "xp": 15, "boss": -55, "count": "recusas" },
+          "why": "Recusas o atalho e explicas porquê. O Miguel não fica contente, mas fica a pensar." }
       ]
     },
     "N06A": {
       "cap": 3, "capEnd": true,
       "title": "O alerta de similaridade",
+      "narracao": "O relatório automático chega antes da nota. Uma percentagem a vermelho ocupa metade do ecrã.",
       "text": "O software da faculdade assinala partes do teu trabalho como muito semelhantes a um artigo publicado.",
       "choices": [
         { "label": "Explicar o que aconteceu e refazer", "next": "N07",
-          "effects": { "integridade": 5, "tempo": -25, "xp": 15, "boss": -60 },
+          "effects": { "integridade": 5, "tempo": -25, "xp": 15, "boss": -60, "count": "correcoes" },
           "why": "Refazer custa tempo, mas recuperas a credibilidade." },
         { "label": "Dizer que foi coincidência", "next": "N07",
           "effects": { "integridade": -20, "reputacao": -15, "boss": 20 },
-          "why": "Negar o óbvio agrava o problema e mina a confiança." }
+          "why": "Negar o óbvio agrava o problema e mina a confiança." },
+        { "label": "Nenhuma destas opções — pedir uma reunião e mostrar as versões do trabalho", "recusa": true, "next": "N07",
+          "effects": { "integridade": 5, "tempo": -20, "reputacao": 5, "xp": 15, "boss": -55, "count": ["recusas", "correcoes"] },
+          "why": "Mostrar o histórico de versões prova o que é teu e o que tens de corrigir. Transparência antes de defesa." }
       ]
     },
     "N06B": {
       "cap": 3, "capEnd": true,
       "title": "A bibliografia comentada",
+      "narracao": "A Professora Helena gosta de perceber o caminho, não só o destino. O pedido dela chega por email, educado mas firme.",
       "text": "A Professora Helena pede a bibliografia comentada do teu trabalho.",
       "choices": [
         { "label": "Entregar com as tuas notas de leitura", "next": "N07",
@@ -141,12 +291,16 @@
           "why": "As notas mostram que compreendeste as fontes." },
         { "label": "Entregar apenas a lista", "next": "N07",
           "effects": { "boss": -20 },
-          "why": "Cumpres o pedido, mas não mostras o raciocínio por trás." }
+          "why": "Cumpres o pedido, mas não mostras o raciocínio por trás." },
+        { "label": "Nenhuma destas opções — pedir mais um dia para fazer as notas como deve ser", "recusa": true, "next": "N07",
+          "effects": { "reputacao": 5, "tempo": -10, "xp": 10, "boss": -40, "count": "recusas" },
+          "why": "Preferes entregar bem a entregar à pressa. A professora aceita — desta vez." }
       ]
     },
     "N07": {
       "cap": 4, "capStart": true,
       "title": "O formulário de entrega",
+      "narracao": "Último capítulo. O trabalho final está pronto. Falta só um clique — e uma pergunta que não esperavas.",
       "text": "Entrega final. O formulário pergunta: usaste IA neste trabalho?",
       "choices": [
         { "label": "Não declarar", "next": [{ "if": "ocultouIA", "to": "N08A" }],
@@ -157,25 +311,33 @@
           "why": "Declarar o uso de IA aumenta a confiança e evita mal-entendidos." },
         { "label": "Declarar só «um pouco»", "next": [{ "to": "N08B" }],
           "effects": { "reputacao": 2, "xp": 5, "boss": -20, "count": "declaracoes" },
-          "why": "Uma declaração vaga não esconde nada, mas também não esclarece." }
+          "why": "Uma declaração vaga não esconde nada, mas também não esclarece." },
+        { "label": "Nenhuma destas opções — o formulário é vago: anexar um registo detalhado do uso de IA", "recusa": true, "next": [{ "to": "N08B" }],
+          "effects": { "reputacao": 20, "xp": 25, "boss": -60, "badge": "transparente", "count": ["recusas", "declaracoes"] },
+          "why": "Vais além do «sim» ou «não»: mostras que ferramenta usaste, para quê e o que alteraste." }
       ]
     },
     "N08A": {
       "cap": 4, "capEnd": true,
       "title": "A defesa oral",
-      "text": "Dias depois, a Professora Helena aponta mudanças de estilo e fontes sem origem: «Usaste IA neste trabalho?»",
+      "narracao": "Dias depois, na defesa oral, a Professora Helena folheia o teu trabalho em silêncio. Depois levanta os olhos.",
+      "text": "A Professora Helena aponta mudanças de estilo e fontes sem origem: «Usaste IA neste trabalho?»",
       "choices": [
         { "label": "Admitir agora", "next": "FIM",
-          "effects": { "integridade": -5, "reputacao": -5, "xp": 10, "boss": -50 },
+          "effects": { "integridade": -5, "reputacao": -5, "xp": 10, "boss": -50, "count": "correcoes" },
           "why": "Admitir tarde é melhor do que nunca, mas custa mais do que declarar logo." },
         { "label": "Negar", "next": "FIM",
           "effects": { "integridade": -30, "reputacao": -30, "boss": 20 },
-          "why": "Negar perante provas faz perder a confiança que demorou semestres a construir." }
+          "why": "Negar perante provas faz perder a confiança que demorou semestres a construir." },
+        { "label": "Nenhuma destas opções — mostrar o histórico de prompts e assumir tudo", "recusa": true, "next": "FIM",
+          "effects": { "integridade": 5, "xp": 15, "boss": -55, "count": ["recusas", "correcoes"] },
+          "why": "Não te limitas a admitir: mostras exatamente o que fizeste. A professora agradece a franqueza." }
       ]
     },
     "N08B": {
       "cap": 4, "capEnd": true,
       "title": "A defesa oral",
+      "narracao": "Dias depois, na defesa oral, a Professora Helena tem o teu trabalho aberto e um sorriso discreto.",
       "text": "A Professora Helena pede-te que expliques as escolhas que fizeste neste trabalho.",
       "choices": [
         { "label": "Explicar o que validaste e o que rejeitaste", "next": "FIM",
@@ -183,7 +345,10 @@
           "why": "Saber explicar o processo mostra que o trabalho é teu." },
         { "label": "Responder em generalidades", "next": "FIM",
           "effects": { "reputacao": -5, "boss": -20 },
-          "why": "Respostas vagas deixam dúvidas sobre o que realmente compreendeste." }
+          "why": "Respostas vagas deixam dúvidas sobre o que realmente compreendeste." },
+        { "label": "Nenhuma destas opções — apresentar o registo de verificação passo a passo", "recusa": true, "next": "FIM",
+          "effects": { "integridade": 5, "reputacao": 10, "xp": 25, "boss": -60, "count": "recusas" },
+          "why": "Trazes provas do processo: fontes verificadas, partes rejeitadas, decisões tomadas." }
       ]
     }
   }

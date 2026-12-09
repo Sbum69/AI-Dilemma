@@ -26,6 +26,7 @@ Academic Integrity: The AI Dilemma
 <<set $ocultouIA = false>>
 <<set $declarouIA = false>>
 <<set $reconheceuErro = false>>
+<<set $recusas = 0>>
 <<set $capitulos = 0>>
 
 :: StoryStylesheet [stylesheet]
@@ -69,6 +70,7 @@ a.link-internal:hover { background: #b27642; }
 <<link "A — Copiar o texto e entregar dentro do prazo" "C1_Copia">><</link>>
 <<link "B — Usar como apoio e verificar os argumentos e fontes" "C1_Verifica">><</link>>
 <<link "C — Ignorar o ficheiro e começar do zero" "C1_DoZero">><</link>>
+<<link "D — Nenhuma destas opções: recusar o texto e pedir ajuda à professora" "C1_Recusa">><</link>>
 
 :: C1_Copia
 <<set $copiou = true>><<set $integridade -= 25>><<set $tempo += 25>><<set $boss += 30>>
@@ -178,6 +180,7 @@ a.link-internal:hover { background: #b27642; }
 <<link "A — Utilizar a referência porque parece credível" "C2_Acreditar">><</link>>
 <<link "B — Procurar o artigo em bases de dados e no catálogo" "C2_Verificar">><</link>>
 <<link "C — Pedir à IA mais referências e escolher outra" "C2_PedirMais">><</link>>
+<<link "D — Nenhuma destas opções: retirar a afirmação e procurar outra fonte verificável" "C2_Recusa">><</link>>
 
 :: C2_Acreditar
 <<set $fonteFalsa = true>><<set $integridade -= 20>><<set $tempo += 12>><<set $boss += 30>>
@@ -261,6 +264,7 @@ a.link-internal:hover { background: #b27642; }
 <<link "A — Utilizar a versão reescrita sem citar" "C3_Copiar">><</link>>
 <<link "B — Ler, compreender, escrever com as minhas palavras e citar" "C3_Reformular">><</link>>
 <<link "C — Pedir à IA que altere ainda mais o texto" "C3_Mascarar">><</link>>
+<<link "D — Nenhuma destas opções: recusar o parágrafo e explicar ao Miguel porque é plágio" "C3_Recusa">><</link>>
 
 :: C3_Copiar
 <<set $plagio = true>><<set $integridade -= 25>><<set $tempo += 18>><<set $boss += 35>>
@@ -349,6 +353,7 @@ a.link-internal:hover { background: #b27642; }
 <<link "A — Não declarar a utilização de IA" "C4_Ocultar">><</link>>
 <<link "B — Declarar e explicar concretamente como utilizei a IA" "C4_Declarar">><</link>>
 <<link "C — Declarar apenas que usei IA, sem dar detalhes" "C4_Vago">><</link>>
+<<link "D — Nenhuma destas opções: anexar um registo detalhado do uso de IA" "C4_Recusa">><</link>>
 
 :: C4_Ocultar
 <<set $ocultouIA = true>><<set $integridade -= 8>><<set $boss += 30>><<set $tempo += 5>>
@@ -439,6 +444,9 @@ a.link-internal:hover { background: #b27642; }
 <<elseif $integridade >= 45 and ($admitiuErro or $reconheceuErro or $corrigiuPlagio)>>
 <h2>Final: Estudante em Recuperação</h2>
 <p>Houve atalhos, dúvidas e decisões difíceis. Nem tudo correu bem, mas tiveste a capacidade de reconhecer problemas e corrigir parte do percurso. Ainda há muito para aprender — e isso também faz parte da vida académica.</p>
+<<elseif $admitiuErro or $reconheceuErro or $corrigiuPlagio>>
+<h2>Final alternativo: Segunda Oportunidade</h2>
+<p>As coisas não correram como esperavas: os atalhos custaram caro. Mas, quando foste confrontado, assumiste. Em vez de uma reprovação, a Professora Helena propõe-te refazer o trabalho com um registo honesto do uso de IA. Não é o fim da história — é um recomeço.</p>
 <<else>>
 <h2>Final: Risco Académico</h2>
 <p>Os atalhos acumularam-se e a confiança ficou fragilizada. O semestre termina, mas as consequências das tuas escolhas não desaparecem. Podes recomeçar, experimentar outros caminhos e perceber como pequenas decisões mudam o resultado.</p>
@@ -463,5 +471,38 @@ a.link-internal:hover { background: #b27642; }
 <<set $ocultouIA = false>>
 <<set $declarouIA = false>>
 <<set $reconheceuErro = false>>
+<<set $recusas = 0>>
 <<set $capitulos = 0>>
 <<link "Recomeçar a história" "Inicio">><</link>>
+
+:: C1_Recusa
+<<set $recusas += 1>><<set $integridade += 10>><<set $tempo -= 10>><<set $reputacao += 5>><<set $xp += 15>><<set $boss -= 55>>
+<div class="scene">Capítulo 1 · Caminho D — Nenhuma destas opções</div>
+<h2>Dizer não também é uma escolha</h2>
+<p>Fechas o ficheiro do Miguel sem o copiar, mas também não te lanças sozinho numa maratona. Escreves à Professora Helena a explicar onde estás bloqueado e pedes orientação sobre a estrutura.</p>
+<p>A resposta chega em vinte minutos: duas perguntas que te ajudam a organizar o argumento. A Pressa perde força quando paras para pensar.</p>
+<<link "Continuar para a manhã seguinte" "C1_Encontro">><</link>>
+
+:: C2_Recusa
+<<set $recusas += 1>><<set $validouFonte = true>><<set $integridade += 5>><<set $tempo -= 10>><<set $xp += 15>><<set $boss -= 50>>
+<div class="scene">Capítulo 2 · Caminho D — Nenhuma destas opções</div>
+<h2>Uma afirmação a menos</h2>
+<p>Se não consegues provar, não usas. Apagas a frase que dependia da citação suspeita e procuras no catálogo uma fonte que consigas abrir, ler e citar.</p>
+<p>O trabalho fica um pouco mais curto — e muito mais sólido. A Alucinação perde o seu disfarce.</p>
+<<link "Partilhar a descoberta com o grupo" "C2_AjudarColega">><</link>>
+
+:: C3_Recusa
+<<set $recusas += 1>><<set $corrigiuPlagio = true>><<set $integridade += 10>><<set $tempo -= 10>><<set $reputacao += 5>><<set $xp += 15>><<set $boss -= 55>>
+<div class="scene">Capítulo 3 · Caminho D — Nenhuma destas opções</div>
+<h2>«Isto continua a ser plágio»</h2>
+<p>Respondes ao Miguel: reescrever com outras palavras não torna a ideia nossa. Mostras-lhe como citar o artigo original e como acrescentar a vossa própria análise.</p>
+<p>Ele não fica contente — mas fica a pensar. O Plágio Disfarçado recua.</p>
+<<link "Preparar a revisão com a Professora Helena" "C3_Revisao">><</link>>
+
+:: C4_Recusa
+<<set $recusas += 1>><<set $declarouIA = true>><<set $reputacao += 20>><<set $xp += 25>><<set $boss -= 60>>
+<div class="scene">Capítulo 4 · Caminho D — Nenhuma destas opções</div>
+<h2>Mais do que «sim» ou «não»</h2>
+<p>O formulário só tem uma caixa de sim/não. Achas pouco. Anexas um registo: que ferramenta usaste, para quê, que sugestões aceitaste e o que alteraste.</p>
+<p>A Opacidade não tem onde se esconder.</p>
+<<link "Preparar a defesa oral" "C4_Defesa">><</link>>

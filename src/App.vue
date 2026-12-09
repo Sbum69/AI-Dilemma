@@ -1,20 +1,27 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { useGameStore } from './stores/game'
+import { useGameStore, estadoBoss } from './stores/game'
 import story from './data/story.json'
 import StatBars from './components/StatBars.vue'
 import Portrait from './components/Portrait.vue'
+import BadgeIcon from './components/BadgeIcon.vue'
+import Relatorio from './components/Relatorio.vue'
+import Modal from './components/Modal.vue'
 import { cover, orb, names } from './art'
 
 const g = useGameStore()
-const iniciado = ref(false)
+const ecra = ref('capa') // capa | onboarding | jogo
+const passoOnboarding = ref(0)
+const verRelatorio = ref(false)
 const mood = ref('neutral') // neutral | good | bad — reação das personagens à última decisão
 
 const reiniciar = () => {
   g.reiniciar()
   mood.value = 'neutral'
-  iniciado.value = false
+  passoOnboarding.value = 0
+  ecra.value = 'capa'
 }
+const comecar = () => { ecra.value = 'jogo' }
 const escolher = (c) => {
   const e = c.effects || {}
   const score = (e.integridade || 0) + (e.reputacao || 0) - (e.boss || 0)
@@ -24,6 +31,7 @@ const escolher = (c) => {
 const continuar = () => {
   mood.value = 'neutral'
   g.continuar()
+  window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
 // Ícones de linha para cada boss (conceitos, não monstros)
@@ -35,7 +43,7 @@ const bosses = [
 ]
 const boss = computed(() => bosses[(g.no?.cap || 1) - 1] || bosses[0])
 
-// Quem fala em cada nó (corrige a atribuição anterior, que misturava docente e colegas)
+// Quem fala em cada nó
 const SPEAKERS = {
   N01: 'miguel', N02A: 'helena', N02B: 'miguel',
   N03: 'ia', N04A: 'player', N04B: 'player',
@@ -54,13 +62,16 @@ const expression = computed(() => (g.feedback && mood.value === 'good' ? 'happy'
 const playerExpression = computed(() => (g.feedback && mood.value === 'good' ? 'happy' : 'neutral'))
 const capProgress = computed(() => Math.round(((g.no?.cap || 1) / 4) * 100))
 const place = computed(() => ['BIBLIOTECA', 'SALA DE ESTUDO', 'LABORATÓRIO', 'GABINETE'][(g.no?.cap || 1) - 1])
-const endingMood = computed(() => (g.final === 'Mestre Ético' ? 'happy' : 'neutral'))
+const finalInfo = computed(() => story.finais[g.final] || {})
+const endingMood = computed(() => (finalInfo.value.tipo === 'bom' ? 'happy' : 'neutral'))
+const insigniaAtual = computed(() => (g.novasInsignias.length ? { id: g.novasInsignias[0], ...story.insignias[g.novasInsignias[0]] } : null))
+const letra = (c, i) => (c.recusa ? '∅' : String.fromCharCode(65 + i))
 </script>
 
 <template>
   <main class="game-shell">
     <header class="topbar">
-      <a class="brand" href="#top" aria-label="Academic Integrity, início">
+      <a class="brand" href="#top" aria-label="Academic Integrity, início" @click.prevent="reiniciar">
         <img class="brand-mark" :src="orb" alt="" />
         <span>ACADEMIC <b>INTEGRITY</b><small>THE AI DILEMMA</small></span>
       </a>
@@ -68,12 +79,12 @@ const endingMood = computed(() => (g.final === 'Mestre Ético' ? 'happy' : 'neut
         <span class="live-dot"></span>
         <span class="top-label">A TUA JORNADA</span>
         <span class="top-divider">•</span>
-        <span>CAPÍTULO {{ iniciado && !g.final ? g.no.cap : '—' }}/4</span>
+        <span>CAPÍTULO {{ ecra === 'jogo' && !g.final ? g.no.cap : '—' }}/4</span>
       </div>
     </header>
 
     <!-- CAPA / INÍCIO -->
-    <section v-if="!iniciado" class="intro" id="top">
+    <section v-if="ecra !== 'jogo'" class="intro" id="top">
       <div class="cover-frame">
         <img :src="cover" width="1344" height="756" alt="Capa do jogo: um estudante entre o Miguel e a Professora Helena, e uma IA sorridente a oferecer atalhos" />
       </div>
@@ -83,8 +94,8 @@ const endingMood = computed(() => (g.final === 'Mestre Ético' ? 'happy' : 'neut
           <h1>O teu futuro <em>não se gera</em> com um clique.</h1>
           <p class="intro-lead">{{ story.intro }}</p>
           <div class="intro-actions">
-            <button class="btn primary big" @click="iniciado = true">Começar a história <span aria-hidden="true">→</span></button>
-            <span class="play-note">4 capítulos <i>·</i> escolhas com consequências <i>·</i> 3 finais</span>
+            <button class="btn primary big" @click="ecra = 'onboarding'">Começar a história <span aria-hidden="true">→</span></button>
+            <span class="play-note">4 capítulos <i>·</i> escolhas com consequências <i>·</i> 4 finais</span>
           </div>
         </div>
         <ul class="cast" aria-label="Personagens">
@@ -96,28 +107,68 @@ const endingMood = computed(() => (g.final === 'Mestre Ético' ? 'happy' : 'neut
       </div>
     </section>
 
+    <!-- ONBOARDING -->
+    <Modal v-if="ecra === 'onboarding'" kicker="ANTES DE COMEÇAR" titulo="Como se joga" @fechar="ecra = 'capa'">
+      <p class="narrator-line onboarding-narr"><b>NARRADOR</b> {{ story.narradorIntro }}</p>
+      <div class="onboarding-steps">
+        <div v-for="(p, i) in story.onboarding" :key="p.titulo" class="ob-step" :class="{ ativo: i === passoOnboarding }" @click="passoOnboarding = i">
+          <span class="ob-num">{{ i + 1 }}</span>
+          <div><b>{{ p.titulo }}</b><p>{{ p.texto }}</p></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button v-if="passoOnboarding < story.onboarding.length - 1" class="btn ghost" @click="comecar">Saltar</button>
+        <button v-if="passoOnboarding < story.onboarding.length - 1" class="btn primary" @click="passoOnboarding++">Seguinte →</button>
+        <button v-else class="btn primary" @click="comecar">Entendi, vamos a isso →</button>
+      </div>
+    </Modal>
+
     <!-- FINAL -->
-    <section v-else-if="g.final" class="ending" :class="{ good: g.final === 'Mestre Ético' }">
+    <section v-if="ecra === 'jogo' && g.final" class="ending" :class="'final-' + finalInfo.tipo">
       <div class="ending-art">
         <Portrait who="player" :mood="endingMood" />
         <Portrait class="ending-chip" who="helena" :mood="endingMood" face />
       </div>
-      <p class="eyebrow center">FIM DA TUA JORNADA</p>
+      <p class="eyebrow center">FIM DA TUA JORNADA <i>·</i> {{ finalInfo.tipo === 'alternativo' ? 'FINAL ALTERNATIVO' : 'FINAL' }}</p>
       <h1>{{ g.final }}</h1>
-      <p class="ending-text">{{ story.finais[g.final] }}</p>
+      <p class="ending-text">{{ finalInfo.texto }}</p>
+      <p class="narrator-line ending-narr"><b>NARRADOR</b> {{ finalInfo.epilogo }}</p>
       <div class="final-stats">
-        <div><strong>{{ g.xp }}</strong><span>XP TOTAL</span></div>
+        <div><strong>{{ g.xp }}</strong><span>XP · {{ g.nivel }}</span></div>
         <div><strong>{{ g.integridade }}</strong><span>INTEGRIDADE</span></div>
+        <div><strong>{{ g.reputacao }}</strong><span>REPUTAÇÃO</span></div>
         <div><strong>{{ g.bossesDerrotados.length }}/4</strong><span>BOSSES VENCIDOS</span></div>
       </div>
-      <div class="ending-badges" v-if="g.insignias.length">
-        <span v-for="id in g.insignias" :key="id">{{ story.insignias[id].icone }} {{ story.insignias[id].nome }}</span>
+
+      <div class="final-block">
+        <h2>O teu relatório</h2>
+        <Relatorio compacto />
       </div>
-      <button class="btn primary big" @click="reiniciar">↻ Jogar novamente</button>
+
+      <div class="final-block">
+        <h2>Insígnias <small>{{ g.insignias.length }}/{{ Object.keys(story.insignias).length }}</small></h2>
+        <div class="badge-grid">
+          <div v-for="(b, id) in story.insignias" :key="id" class="badge-cell" :class="{ off: !g.insignias.includes(id) }">
+            <BadgeIcon :id="id" :size="44" :locked="!g.insignias.includes(id)" />
+            <div><b>{{ b.nome }}</b><span>{{ g.insignias.includes(id) ? b.descricao : 'Como desbloquear: ' + b.criterio }}</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="final-block percurso">
+        <h2>O teu percurso</h2>
+        <ol><li v-for="h in g.historico" :key="h.no" :class="'tom-' + h.tom"><span>Cap. {{ h.cap }} · {{ h.titulo }}</span>{{ h.escolha }}</li></ol>
+      </div>
+
+      <div class="motivacao-final">
+        <b>{{ finalInfo.motivacao }}</b>
+        <span v-if="g.proximaInsignia">Desafio para a próxima partida: desbloqueia «{{ g.proximaInsignia.nome }}» — {{ g.proximaInsignia.criterio }}</span>
+      </div>
+      <button class="btn primary big" @click="reiniciar">↻ Jogar novamente e explorar outro caminho</button>
     </section>
 
     <!-- JOGO -->
-    <template v-else>
+    <template v-else-if="ecra === 'jogo'">
       <div class="chapter-heading">
         <div>
           <p class="eyebrow"><span></span> CAPÍTULO 0{{ g.no.cap }} <i>·</i> {{ story.capitulos[g.no.cap - 1] }}</p>
@@ -126,7 +177,11 @@ const endingMood = computed(() => (g.final === 'Mestre Ético' ? 'happy' : 'neut
         <div class="chapter-count"><b>0{{ g.no.cap }}</b><span>/ 04</span></div>
       </div>
       <div class="chapter-progress" role="progressbar" aria-label="Progresso da história" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="capProgress"><span :style="{ width: capProgress + '%' }"></span></div>
-      <StatBars />
+      <StatBars @relatorio="verRelatorio = true" />
+
+      <div v-if="g.alertaCritico && !g.feedback" class="alerta-critico" role="status">
+        <b>Não desistas.</b> {{ story.motivacao.critico }} <button class="link-btn" @click="verRelatorio = true">Ver o que está a falhar →</button>
+      </div>
 
       <div class="play-layout">
         <aside class="scene-panel" :class="'chapter-' + g.no.cap">
@@ -155,15 +210,17 @@ const endingMood = computed(() => (g.final === 'Mestre Ético' ? 'happy' : 'neut
               <span class="boss-status" :class="{ defeated: g.bossInfluencia <= 0 }">{{ g.bossInfluencia <= 0 ? 'DERROTADO' : 'ATIVO' }}</span>
             </div>
             <p class="boss-detail">{{ boss.detail }}</p>
+            <p class="boss-goal"><b>Desafio:</b> {{ g.desafio.objetivo }} <span>Vitória: {{ g.desafio.vitoria }}</span></p>
             <div class="boss-meter">
               <div class="boss-meter-head"><span>Influência da IA irresponsável</span><b>{{ g.bossInfluencia }}%</b></div>
-              <div class="bar boss-bar" role="meter" aria-label="Influência da IA irresponsável" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="g.bossInfluencia"><i :style="{ width: g.bossInfluencia + '%' }"></i></div>
+              <div class="bar boss-bar" role="meter" aria-label="Influência da IA irresponsável" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="g.bossInfluencia"><i :class="'st-' + estadoBoss(g.bossInfluencia)" :style="{ width: g.bossInfluencia + '%' }"></i></div>
             </div>
           </div>
         </aside>
 
         <section class="story-panel">
           <div class="story-top"><span class="chapter-tag">CAPÍTULO 0{{ g.no.cap }}</span><span class="story-location">● {{ place }}</span></div>
+          <p v-if="g.no.narracao" class="narrator-line"><b>NARRADOR</b> {{ g.no.narracao }}</p>
           <div class="speaker-row">
             <Portrait class="speaker-face" :who="speaker" :mood="expression" face />
             <div>
@@ -176,8 +233,8 @@ const endingMood = computed(() => (g.final === 'Mestre Ético' ? 'happy' : 'neut
           <div v-if="!g.feedback" class="choices-wrap">
             <div class="choice-heading"><span>QUAL É A TUA DECISÃO?</span><small>ESCOLHE COM ATENÇÃO</small></div>
             <div class="choices">
-              <button v-for="(c, i) in g.no.choices" :key="c.label" class="choice-btn" @click="escolher(c)">
-                <span class="choice-letter">{{ String.fromCharCode(65 + i) }}</span><span>{{ c.label }}</span><b aria-hidden="true">→</b>
+              <button v-for="(c, i) in g.no.choices" :key="c.label" class="choice-btn" :class="{ 'choice-refuse': c.recusa }" @click="escolher(c)">
+                <span class="choice-letter">{{ letra(c, i) }}</span><span>{{ c.label }}</span><b aria-hidden="true">→</b>
               </button>
             </div>
           </div>
@@ -187,13 +244,32 @@ const endingMood = computed(() => (g.final === 'Mestre Ético' ? 'happy' : 'neut
               <span class="scene-label">CONSEQUÊNCIA DA TUA ESCOLHA</span>
               <p>{{ g.feedback.texto }}</p>
               <p v-if="g.feedback.boss" class="boss-down">{{ g.feedback.boss }}</p>
+              <p class="motivacao-line">{{ g.feedback.motivacao }}</p>
             </div>
             <button class="btn primary continue-btn" @click="continuar">Continuar a história <span aria-hidden="true">→</span></button>
           </div>
-          <div class="story-foot"><span>AS TUAS ESCOLHAS MOLDAM O TEU PERCURSO</span></div>
+          <div class="story-foot"><span>AS TUAS ESCOLHAS MOLDAM O TEU PERCURSO</span><button class="link-btn" @click="verRelatorio = true">RELATÓRIO</button></div>
         </section>
       </div>
     </template>
+
+    <!-- RELATÓRIO -->
+    <Modal v-if="verRelatorio" largo kicker="RELATÓRIO DE PROGRESSO" titulo="Como estás a jogar" @fechar="verRelatorio = false">
+      <Relatorio />
+      <div class="modal-actions"><button class="btn primary" @click="verRelatorio = false">Voltar à história</button></div>
+    </Modal>
+
+    <!-- RECOMPENSA / INSÍGNIA -->
+    <Modal v-if="insigniaAtual && !verRelatorio" kicker="NOVA INSÍGNIA DESBLOQUEADA" @fechar="g.fecharInsignia()">
+      <div class="reward">
+        <div class="reward-icon"><BadgeIcon :id="insigniaAtual.id" :size="96" /></div>
+        <h2 class="modal-title">{{ insigniaAtual.nome }}</h2>
+        <p class="reward-desc">{{ insigniaAtual.descricao }}</p>
+        <p class="reward-crit"><b>Critério:</b> {{ insigniaAtual.criterio }}</p>
+        <p class="reward-count">{{ g.insignias.length }} de {{ Object.keys(story.insignias).length }} insígnias</p>
+        <button class="btn primary" @click="g.fecharInsignia()">Guardar na coleção</button>
+      </div>
+    </Modal>
 
     <footer class="site-footer"><span>ACADEMIC INTEGRITY: THE AI DILEMMA</span><span>UMA EXPERIÊNCIA DE GAMIFICAÇÃO ACADÉMICA</span></footer>
   </main>

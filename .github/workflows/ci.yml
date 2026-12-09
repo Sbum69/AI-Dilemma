@@ -1,0 +1,22 @@
+# Verifica que o projeto compila em todos os ramos de trabalho e pull requests.
+name: Verificar build
+
+on:
+  push:
+    branches: [dev, 'feature/**', 'fix/**', 'docs/**']
+  pull_request:
+    branches: [main, dev]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Validar story.json
+        run: node scripts/validar-story.mjs

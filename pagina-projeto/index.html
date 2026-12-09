@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Academic Integrity: The AI Dilemma — Página do Projeto</title>
+  <meta name="description" content="Aventura interativa e gamificada sobre o uso ético da inteligência artificial no ensino superior. Projeto do Grupo 17 — ESMAD." />
+  <link rel="icon" href="img/favicon.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --paper:#ece4d0; --card:#f7f1e2; --ink:#3b2b23; --soft:#6a5649; --sage:#9bb083; --sage-d:#56704f; --terra:#dd8f6d; --terra-d:#a9553a; --amber:#e6b06c; --line:2px solid var(--ink); }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.65 'DM Sans',system-ui,sans-serif; }
+    .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:20px 0; border-bottom:2px dashed #3b2b2340; }
+    .brand { display:flex; gap:12px; align-items:center; font-weight:700; letter-spacing:1.3px; font-size:13px; }
+    .brand img { width:40px; height:40px; border-radius:50%; border:var(--line); }
+    .brand b { color:var(--terra-d); }
+    .estado { font-size:12px; font-weight:700; letter-spacing:1px; padding:6px 12px; border:var(--line); border-radius:99px; background:#f5e3b8; }
+    h1, h2 { font-family:'Fraunces',Georgia,serif; margin:0; }
+    .hero { display:grid; grid-template-columns:1.1fr 1fr; gap:36px; align-items:center; padding:44px 0 30px; }
+    .hero h1 { font-size:clamp(34px,5vw,54px); line-height:1.05; letter-spacing:-1px; }
+    .hero h1 em { color:var(--terra-d); }
+    .eyebrow { font-size:12px; font-weight:700; letter-spacing:1.5px; color:var(--sage-d); margin:0 0 12px; }
+    .shot { border:var(--line); border-radius:18px; overflow:hidden; box-shadow:6px 6px 0 var(--ink); background:var(--card); }
+    .shot img { display:block; width:100%; }
+    .btns { display:flex; gap:12px; flex-wrap:wrap; margin-top:22px; }
+    .btn { display:inline-block; padding:13px 18px; border:var(--line); border-radius:12px; font-weight:700; text-decoration:none; color:var(--ink); background:var(--terra); box-shadow:3px 3px 0 var(--ink); }
+    .btn.sec { background:var(--card); }
+    .btn:hover { transform:translate(-1px,-1px); box-shadow:5px 5px 0 var(--ink); }
+    section.card { background:var(--card); border:var(--line); border-radius:20px; box-shadow:3px 3px 0 var(--ink); padding:28px 32px; margin:26px 0; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:center; }
+    .links { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:16px; }
+    .link { display:block; padding:16px; border:var(--line); border-radius:14px; background:#fffaf0; text-decoration:none; color:var(--ink); }
+    .link b { display:block; font-size:16px; }
+    .link span { font-size:13px; color:var(--soft); }
+    .link.pendente { border-style:dashed; background:transparent; }
+    .tag { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.8px; padding:2px 8px; border:1.5px solid var(--ink); border-radius:99px; background:#f5e3b8; margin-left:4px; }
+    ul.team { columns:2; padding-left:18px; }
+    footer { padding:26px 0 40px; font-size:12px; font-weight:700; letter-spacing:1px; color:var(--soft); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    @media (max-width:820px) { .hero, .grid2 { grid-template-columns:1fr; } ul.team { columns:1; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><img src="img/favicon.jpg" alt="" /><span>ACADEMIC <b>INTEGRITY</b><br /><small>THE AI DILEMMA</small></span></div>
+      <span class="estado">PROTÓTIPO EM DESENVOLVIMENTO</span>
+    </header>
+
+    <div class="hero">
+      <div>
+        <p class="eyebrow">GRUPO 17 · ESMAD · GAMIFICAÇÃO E NARRATIVAS INTERATIVAS</p>
+        <h1>O teu futuro <em>não se gera</em> com um clique.</h1>
+        <div class="btns">
+          <a class="btn" href="jogo/">Jogar o protótipo →</a>
+          <a class="btn sec" href="https://github.com/Sbum69/AI-Dilemma">Repositório GitHub</a>
+        </div>
+      </div>
+      <div class="shot"><img src="img/capa.jpg" alt="Capa do jogo: um estudante entre o colega Miguel e a Professora Helena, com uma IA sorridente a oferecer atalhos" /></div>
+    </div>
+
+    <section class="card">
+      <h2>Sobre o projeto</h2>
+      <!-- Descrição: máximo de 300 palavras (requisito do guia do projeto) -->
+      <p><b>Academic Integrity: The AI Dilemma</b> é uma aventura web interativa e gamificada sobre o uso ético da inteligência artificial no ensino superior. O jogador é um estudante universitário com prazos apertados e uma IA capaz de gerar textos em segundos. Ao longo de quatro capítulos — A Pressa, A Alucinação, O Plágio Disfarçado e A Opacidade — enfrenta dilemas reais: copiar ou validar, aceitar uma citação perfeita ou confirmar se existe, reescrever ou compreender, esconder ou declarar o uso de IA.</p>
+      <p>Cada decisão altera três métricas — Integridade, Tempo e Reputação — e enfraquece ou fortalece o boss do capítulo, a «Influência da IA irresponsável». Há sempre a opção de recusar todas as alternativas («Nenhuma destas opções»), porque dizer não também é uma decisão. Algumas escolhas só mostram consequências mais tarde, e a história termina num de quatro finais, incluindo um final alternativo de segunda oportunidade.</p>
+      <p>Para manter o jogador motivado, a aplicação inclui um narrador, mensagens de incentivo, dez insígnias com critérios de desbloqueio e um relatório de progresso que mostra, em verde, amarelo e vermelho, o que está a melhorar e o que está a falhar. O objetivo pedagógico é simples: usar a IA como apoio — nunca como substituto — e sair do jogo a saber verificar fontes, citar corretamente e ser transparente.</p>
+      <p>Desenvolvido em Vue 3 e Pinia, com a narrativa separada da lógica num ficheiro <code>story.json</code>.</p>
+    </section>
+
+    <section class="card grid2">
+      <div class="shot"><img src="img/jogo.jpg" alt="Ecrã de jogo: métricas no topo, a personagem que fala à esquerda e as opções de decisão à direita" /></div>
+      <div>
+        <h2>Como se joga</h2>
+        <p>Lê a cena, ouve o narrador e escolhe. As barras mudam de cor consoante o estado, as insígnias aparecem quando adotas boas práticas e o relatório explica-te o que podes melhorar. No fim, compara o teu percurso e joga outra vez para descobrir outro final.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Entregáveis</h2>
+      <div class="links">
+        <a class="link" href="jogo/"><b>Protótipo funcional</b><span>Versão web jogável (Vue 3 + Pinia)</span></a>
+        <a class="link" href="https://github.com/Sbum69/AI-Dilemma"><b>Repositório GitHub</b><span>Código, README e documentação</span></a>
+        <a class="link" href="https://www.figma.com/design/WOPDqKHDWHFrFrqcAOZeKo"><b>Figma</b><span>Identidade visual, wireframes e protótipo</span></a>
+        <span class="link pendente"><b>Vídeo-documentação <span class="tag">EM BREVE</span></b><span>Playthrough dos principais ramos</span></span>
+        <span class="link pendente"><b>Game Design Document <span class="tag">EM BREVE</span></b><span>GDD em PDF</span></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Equipa</h2>
+      <ul class="team">
+        <li>Elemento 1 — [Nome / Nº]</li>
+        <li>Elemento 2 — [Nome / Nº]</li>
+        <li>Elemento 3 — [Nome / Nº]</li>
+        <li>Elemento 4 — [Nome / Nº]</li>
+      </ul>
+      <p style="font-size:13px;color:var(--soft)">Licenciatura em Tecnologias e Desenvolvimento Web · Gamificação e Narrativas Interativas · 2026/2027</p>
+    </section>
+
+    <footer><span>ACADEMIC INTEGRITY: THE AI DILEMMA</span><span>ESMAD · P.PORTO · 2026/27</span></footer>
+  </div>
+</body>
+</html>

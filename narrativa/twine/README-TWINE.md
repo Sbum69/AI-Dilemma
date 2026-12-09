@@ -15,8 +15,9 @@ Este projeto inclui a narrativa ramificada em formato Twee 3, preparada para **T
 - Decisões com consequências imediatas nas variáveis XP, Integridade, Tempo, Reputação e influência do boss.
 - Consequências narrativas que regressam em capítulos posteriores.
 - Diálogos com Miguel e Professora Helena.
-- Três finais condicionados pelo percurso do jogador.
+- Opção «D — Nenhuma destas opções» nos quatro dilemas principais.
+- Quatro finais condicionados pelo percurso do jogador (incluindo o final alternativo «Segunda Oportunidade»).
 - Recomeço para explorar caminhos alternativos.
 
 ## Integração com Vue
-O `.twee` é a fonte narrativa editável no Twine. O protótipo Vue atual continua a utilizar `src/data/story.json`; importar ou editar o `.twee` não atualiza automaticamente esse JSON. Para utilizar a narrativa Twine dentro da aplicação Vue, exportar a história como HTML e fazer uma etapa de integração/conversão, ou manter um processo de sincronização entre os nós do Twine e o modelo JSON consumido pelo Vue.
+O `.twee` é a fonte narrativa editável no Twine. O protótipo Vue utiliza `src/data/story.json` (a versão Twine é mais longa em prosa; o JSON é a versão jogável e a fonte de verdade para a app); importar ou editar o `.twee` não atualiza automaticamente esse JSON. Para utilizar a narrativa Twine dentro da aplicação Vue, exportar a história como HTML e fazer uma etapa de integração/conversão, ou manter um processo de sincronização entre os nós do Twine e o modelo JSON consumido pelo Vue.
