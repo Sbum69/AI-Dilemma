@@ -44,11 +44,10 @@ Fluxo: `feature/*` → PR para `dev` → testar → PR de `dev` para `main` → 
 Estes passos têm de ser feitos na interface do GitHub pelo dono do repositório (`Sbum69`):
 
 1. **Adicionar os 4 membros:** *Settings → Collaborators → Add people* (username de cada elemento, com a função **Write**).
-2. **Proteger `main`:** *Settings → Branches → Add branch ruleset* (ou *Add rule*) para `main`:
-   - ✅ Require a pull request before merging (1 aprovação)
-   - ✅ Require status checks to pass → `build` (do workflow *Verificar build*)
-   - ✅ Block force pushes
-3. **Proteger `dev`** da mesma forma (PR obrigatório, sem aprovação mínima, se a equipa preferir rapidez).
+2. **Proteger `main` e `dev` (regras já preparadas):** *Settings → Rules → Rulesets → New ruleset → **Import a ruleset*** e importar:
+   - `.github/rulesets/proteger-main.json` — PR obrigatório com 1 aprovação, check `build` obrigatório, sem *force push* nem eliminação. **Exceções (bypass):** administradores e a app **GitHub Actions**, para que o deploy automático consiga atualizar `docs/`.
+   - `.github/rulesets/proteger-dev.json` — PR obrigatório (sem aprovação mínima), check `build` obrigatório, sem *force push* nem eliminação.
+3. Se o import não estiver disponível, criar as mesmas regras à mão em *Settings → Rules → Rulesets* (não usar a «branch protection» clássica em `main`: essa bloquearia o push do workflow de deploy).
 4. **Confirmar o Pages:** *Settings → Pages → Source: Deploy from a branch → `main` / `/docs`*. Esta já é a configuração atual.
 5. **Permissões do workflow:** *Settings → Actions → General → Workflow permissions → Read and write*, para que o `deploy.yml` consiga atualizar `docs/`.
 
